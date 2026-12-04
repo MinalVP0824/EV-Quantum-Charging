@@ -68,7 +68,7 @@ def lab():
     d["depth_sweep"] = sweep
     d["random_valid_p_optimal"] = float(1 / F.sum())
 
-    # speed-ups at p = 2: cold start, warm start from each vehicle's cheapest option, parameter transfers
+    # speed-ups at p = 2: cold start, warm start from each vehicle's cheapest option, parameter transfer
     cold = solve_qaoa(q.Q_xy, q.offset_obj, E, F, p=2, groups=q.groups, seed=7, backend="fast")
     greedy = [int(np.argmin(np.diag(q.Q_xy)[g])) for g in q.groups]
     warm = solve_qaoa(q.Q_xy, q.offset_obj, E, F, p=2, groups=q.groups, seed=7, backend="fast",
